@@ -1,0 +1,68 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  @apply bg-bg text-text-primary font-sans antialiased;
+  background-image: radial-gradient(circle at 20% 0%, rgba(124, 156, 255, 0.08), transparent 45%),
+    radial-gradient(circle at 90% 10%, rgba(34, 211, 238, 0.06), transparent 40%);
+  background-attachment: fixed;
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: #1e2536;
+  border-radius: 8px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #2a3350;
+}
+
+/* Reusable component classes */
+@layer components {
+  .card {
+    @apply bg-bg-card border border-border rounded-xl2 shadow-card;
+  }
+
+  .card-hover {
+    @apply transition-all duration-200 hover:border-accent-cyan/30 hover:shadow-glow;
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-accent-lilac to-accent-blue text-bg font-semibold px-5 py-3 shadow-glow transition-transform duration-150 hover:scale-[1.02] active:scale-[0.98] disabled:opacity-50 disabled:pointer-events-none;
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl bg-bg-elevated border border-border text-text-primary font-medium px-5 py-3 transition-colors duration-150 hover:border-accent-cyan/40 hover:text-accent-cyan disabled:opacity-50 disabled:pointer-events-none;
+  }
+
+  .btn-ghost {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl text-text-secondary font-medium px-4 py-2 transition-colors duration-150 hover:text-text-primary hover:bg-bg-elevated;
+  }
+
+  .input {
+    @apply w-full rounded-xl bg-bg-surface border border-border px-4 py-3 text-text-primary placeholder:text-text-muted outline-none transition-colors duration-150 focus:border-accent-cyan/50 focus:ring-1 focus:ring-accent-cyan/30;
+  }
+
+  .label {
+    @apply text-sm font-medium text-text-secondary mb-1.5 block;
+  }
+
+  .badge {
+    @apply inline-flex items-center gap-1.5 rounded-full bg-bg-elevated border border-border px-3 py-1 text-xs font-semibold text-accent-cyan;
+  }
+
+  .section-title {
+    @apply text-xs font-bold uppercase tracking-wider text-text-secondary flex items-center gap-2;
+  }
+}
