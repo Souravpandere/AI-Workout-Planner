@@ -20,7 +20,7 @@ Server runs at `http://localhost:5000` by default. Health check: `GET /api/healt
 | `MONGO_URI` | MongoDB Atlas connection string |
 | `JWT_SECRET` | Long random string used to sign auth tokens |
 | `JWT_EXPIRES_IN` | Token lifetime, e.g. `7d` |
-| `GEMINI_API_KEY` | Google Gemini API key ([get one here](https://aistudio.google.com/app/apikey)) |
+|`GROQ_API_KEY` | Groq API key ([get one here](https://console.groq.com/keys)) |
 | `CLIENT_URL` | Deployed frontend origin(s), comma-separated for multiple |
 
 ## Seed the exercise library (optional)
