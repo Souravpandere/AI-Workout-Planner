@@ -1,4 +1,4 @@
-const model = require("../config/gemini");
+const groq = require("../config/gemini");
 
 /**
  * Builds the prompt sent to Gemini based on user inputs from the AI Workout Planner form.
@@ -75,41 +75,60 @@ Rules:
 /**
  * Calls Gemini to generate a structured workout plan.
  */
+
 async function generateWorkoutPlan(params) {
-  const prompt = buildWorkoutPrompt(params);
-  const result = await model.generateContent(prompt);
-  const text = result.response.text();
+    const prompt = buildWorkoutPrompt(params);
 
-  let parsed;
-  try {
-    parsed = JSON.parse(text);
-  } catch (err) {
-    // Fallback: try to strip any accidental markdown fences before failing
-    const cleaned = text.replace(/```json|```/g, "").trim();
-    parsed = JSON.parse(cleaned);
-  }
+    const completion = await groq.chat.completions.create({
+        model: "openai/gpt-oss-20b",
+        messages: [
+            {
+                role: "user",
+                content: prompt
+            }
+        ],
+        temperature: 0.7,
+        response_format: {
+            type: "json_object"
+        }
+    });
 
-  return parsed;
+    const text = completion.choices[0].message.content;
+
+try {
+    return JSON.parse(text);
+} catch (error) {
+    console.error("Invalid JSON received from Groq:", text);
+    throw new Error("AI generated an invalid workout plan.");
 }
+}
+
 
 /**
  * Simple AI chat coach - answers a fitness related question given light user context.
  */
+
 async function chatWithCoach(message, userContext = {}) {
-  const chatModel = model; // reuse same model instance (json mode not needed here but harmless)
-  const prompt = `You are an encouraging, knowledgeable AI fitness coach embedded in a workout app called "AI Workout Planner".
+    const prompt = `You are an encouraging, knowledgeable AI fitness coach embedded in a workout app called "AI Workout Planner".
 Respond conversationally in plain text (not JSON) with practical, safe fitness/nutrition guidance. Keep answers concise (under 150 words) unless the user asks for detail.
 
 User context: ${JSON.stringify(userContext)}
 
 User message: ${message}`;
 
-  // Use a plain-text generation config for chat (override JSON mime type)
-  const { GoogleGenerativeAI } = require("@google/generative-ai");
-  const genAI = new GoogleGenerativeAI(process.env.GEMINI_API_KEY || "");
-  const textModel = genAI.getGenerativeModel({ model: "gemini-3.5-flash" });
-  const result = await textModel.generateContent(prompt);
-  return result.response.text();
+    const completion = await groq.chat.completions.create({
+        model: "openai/gpt-oss-20b",
+        messages: [
+            {
+                role: "user",
+                content: prompt
+            }
+        ],
+        temperature: 0.7
+    });
+
+    return completion.choices[0].message.content;
 }
+
 
 module.exports = { generateWorkoutPlan, chatWithCoach };
